@@ -1,5 +1,6 @@
 # venkurt
-to run the patcher, you currently need [node.js](https://nodejs.org/), [pnpm](https://pnpm.io/) and [git](https://git-scm.com/) installed.
+to run the patcher, you currently need [node.js](https://nodejs.org/), [pnpm v8](https://pnpm.io/) and [git](https://git-scm.com/) installed.
+for pnpm v9, set the "COREPACK_ENABLE_STRICT" environment variable to "0".
 
 ## my plugins
 
