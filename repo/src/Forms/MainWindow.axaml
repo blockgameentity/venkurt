@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="venkurt.Forms.MainWindow"
+        Title="venkurt"
+        Background="#212121"
+        ExtendClientAreaToDecorationsHint="True"
+        Width="700"
+        Height="500" Loaded="Control_OnLoaded" Closing="Window_OnClosing">
+        <!-- Not the best scaling in the world but ehh it's fine -->
+        <Viewbox Margin="50">
+                <Grid VerticalAlignment="Center" HorizontalAlignment="Center" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <TextBlock FontSize="36" HorizontalAlignment="Center" Name="BrandText">venkurt</TextBlock>
+                        <Grid Grid.Row="1" Name="AvailableInstallations" />
+                        <SplitButton Grid.Row="2" Width="250" Height="40" Margin="0 5 0 0"
+                                HorizontalAlignment="Center" Name="InstallBtn" Click="InstallBtn_OnClick"
+                                ToolTip.Tip="Install venkurt and OpenAsar" IsVisible="False">
+                                Install
+                                <!-- Doesn't work properly with viewbox for some reason -->
+                                <SplitButton.Flyout>
+                                        <controls:FAMenuFlyout Placement="Bottom">
+                                                <controls:MenuFlyoutItem IconSource="Repair" Text="Repair"
+                                                                        Name="RepairItem" Click="RepairItem_OnClick"
+                                                                         ToolTip.Tip="This will delete the entire Vencord folder (not any of your settings) and start from new. The Install button only pulls updates from Vencord and installs the plugins as new." />
+                                                <controls:MenuFlyoutItem IconSource="Settings" Text="Advanced"
+                                                                         Name="AdvancedItem" Click="AdvancedItem_OnClick"
+                                                                         ToolTip.Tip="Configure the installation" />
+                                        </controls:FAMenuFlyout>
+                                </SplitButton.Flyout>
+                        </SplitButton>
+                        <StackPanel Grid.Row="1" Name="ProgressPanel">
+                                <TextBlock FontSize="8" Name="ProgressText" HorizontalAlignment="Center" Margin="0 -2 0 6" Background="#212121" PropertyChanged="ProgressText_OnPropertyChanged" />
+                                <ProgressBar Name="ProgressBar" ValueChanged="ProgressBar_OnValueChanged"></ProgressBar>
+                        </StackPanel>
+                </Grid>
+        </Viewbox>
+</Window>

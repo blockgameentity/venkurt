@@ -1,0 +1,110 @@
+diff --git a/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx b/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx
+index 5531d7ea..085f7857 100644
+--- a/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx
++++ b/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx
+@@ -28,6 +28,13 @@ export interface SettingsPanelButtonProps extends Partial<React.ComponentProps<t
+ }
+ 
+ export const SettingsPanelButton = (props: SettingsPanelButtonProps) => {
++    setTimeout(() => {
++        const firstActionButtonContainer = (document.querySelector("[aria-label=\"User area\"]")as HTMLElement).children[1].children[0];
++        if (firstActionButtonContainer.parentElement?.childElementCount === 2) {
++            const secondActionButtonContainer = (firstActionButtonContainer.parentElement?.children[1]as HTMLElement);
++            firstActionButtonContainer.appendChild(secondActionButtonContainer);
++        }
++    }, 500);
+     return (
+         <Button
+             size={Button.Sizes.SMALL}
+diff --git a/src/userplugins/philsPluginLibrary/icons/index.tsx b/src/userplugins/philsPluginLibrary/icons/index.tsx
+index 726a6782..8362579f 100644
+--- a/src/userplugins/philsPluginLibrary/icons/index.tsx
++++ b/src/userplugins/philsPluginLibrary/icons/index.tsx
+@@ -16,6 +16,67 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+ 
++import { valueDownmix } from "userplugins/downmix";
++import { fakeD } from "userplugins/fake-deafen";
++
++export const StereoIcon = (props: React.ComponentProps<"svg">) => {
++    const isDownmix = parseInt(valueDownmix);
++
++    return (
++        <svg
++            aria-hidden="true"
++            role="img"
++            width="24"
++            height="24"
++            viewBox={!isDownmix ? "0 0 24 24" : "0 0 48 48"}
++            xmlns="http://www.w3.org/2000/svg"
++        >
++            {!isDownmix ? (
++                <>
++                    {
++                        <><path d="M10.889 4C10.889 3.44772 11.3367 3 11.889 3H12.1112C12.6635 3 13.1112 3.44772 13.1112 4V20C13.1112 20.5523 12.6635 21 12.1112 21H11.889C11.3367 21 10.889 20.5523 10.889 20V4Z" fill="var(--interactive-normal)"></path><path d="M6.44439 6.25C6.44439 5.69772 6.89211 5.25 7.44439 5.25H7.66661C8.2189 5.25 8.66661 5.69772 8.66661 6.25V17.75C8.66661 18.3023 8.2189 18.75 7.66661 18.75H7.44439C6.89211 18.75 6.44439 18.3023 6.44439 17.75V6.25Z" fill="var(--interactive-normal)"></path><path d="M3.22222 15.375C3.77451 15.375 4.22222 14.9273 4.22222 14.375L4.22222 9.625C4.22222 9.07272 3.77451 8.625 3.22222 8.625H3C2.44772 8.625 2 9.07272 2 9.625V14.375C2 14.9273 2.44772 15.375 3 15.375H3.22222Z" fill="var(--interactive-normal)"></path><path d="M22.0001 13.25C22.0001 13.8023 21.5523 14.25 21.0001 14.25H20.7778C20.2255 14.25 19.7778 13.8023 19.7778 13.25V10.75C19.7778 10.1977 20.2255 9.75 20.7778 9.75H21.0001C21.5523 9.75 22.0001 10.1977 22.0001 10.75V13.25Z" fill="var(--interactive-normal)"></path><path d="M16.3333 7.5C15.781 7.5 15.3333 7.94772 15.3333 8.5V15.5C15.3333 16.0523 15.781 16.5 16.3333 16.5H16.5555C17.1078 16.5 17.5555 16.0523 17.5555 15.5V8.5C17.5555 7.94772 17.1078 7.5 16.5555 7.5H16.3333Z" fill="var(--interactive-normal)"></path></>
++                    }
++                </>
++            ) : (
++                <>
++                    {
++                        <><path d="M30.6666 24.9644L35.1111 20.5199V31C35.1111 32.1046 34.2156 33 33.1111 33H32.6666C31.562 33 30.6666 32.1046 30.6666 31V24.9644Z" fill="var(--interactive-normal)"></path><path d="M26.2224 14.1463V8C26.2224 6.89543 25.327 6 24.2224 6H23.7779C22.6734 6 21.7779 6.89543 21.7779 8V18.5907L26.2224 14.1463Z" fill="var(--interactive-normal)"></path><path d="M21.7779 33.8543L21.9254 33.7056L26.2224 29.4086V40C26.2224 41.1046 25.327 42 24.2224 42H23.7779C22.6734 42 21.7779 41.1046 21.7779 40V33.8543Z" fill="var(--interactive-normal)"></path><path d="M17.3332 23.0354L12.8888 27.4799V12.5C12.8888 11.3954 13.7842 10.5 14.8888 10.5H15.3332C16.4378 10.5 17.3332 11.3954 17.3332 12.5V23.0354Z" fill="var(--interactive-normal)"></path><path d="M8.44445 28.75C8.44445 29.8546 7.54902 30.75 6.44445 30.75H6C4.89543 30.75 4 29.8546 4 28.75V19.25C4 18.1454 4.89543 17.25 6 17.25H6.44445C7.54902 17.25 8.44445 18.1454 8.44445 19.25L8.44445 28.75Z" fill="var(--interactive-normal)"></path><path d="M44.0001 26.5C44.0001 27.6046 43.1047 28.5 42.0001 28.5H41.5557C40.4511 28.5 39.5557 27.6046 39.5557 26.5V21.5C39.5557 20.3954 40.4511 19.5 41.5557 19.5H42.0001C43.1047 19.5 44.0001 20.3954 44.0001 21.5V26.5Z" fill="var(--interactive-normal)"></path><path d="M42 8.54L39.46 6L6 39.46L8.54 42L16.92 33.64L19.38 31.16L22.7 27.84L29.98 20.56L42 8.54Z" fill="currentColor"></path></>
++                    }
++                </>
++            )}
++        </svg>
++    );
++};
++
++export const DeafenIcon = (props: React.ComponentProps<"svg">) => {
++    const isFakeD = fakeD;
++
++    return (
++        <svg
++            aria-hidden="true"
++            role="img"
++            width="20"
++            height="20"
++            viewBox="0 0 24 24"
++            xmlns="http://www.w3.org/2000/svg"
++        >
++            {isFakeD ? (
++                <>
++                    {
++                        <><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.00305C6.486 2.00305 2 6.48805 2 12.0031V20.0031C2 21.1071 2.895 22.0031 4 22.0031H6C7.104 22.0031 8 21.1071 8 20.0031V17.0031C8 15.8991 7.104 15.0031 6 15.0031H4V12.0031C4 7.59105 7.589 4.00305 12 4.00305C16.411 4.00305 20 7.59105 20 12.0031V15.0031H18C16.896 15.0031 16 15.8991 16 17.0031V20.0031C16 21.1071 16.896 22.0031 18 22.0031H20C21.104 22.0031 22 21.1071 22 20.0031V12.0031C22 6.48805 17.514 2.00305 12 2.00305Z" fill="var(--interactive-normal)"></path></svg></>
++                    }
++                </>
++            ) : (
++                <>
++                    {
++                        <><path d="M6.16204 15.0065C6.10859 15.0022 6.05455 15 6 15H4V12C4 7.588 7.589 4 12 4C13.4809 4 14.8691 4.40439 16.0599 5.10859L17.5102 3.65835C15.9292 2.61064 14.0346 2 12 2C6.486 2 2 6.485 2 12V19.1685L6.16204 15.0065Z" fill="var(--interactive-normal)"></path><path d="M19.725 9.91686C19.9043 10.5813 20 11.2796 20 12V15H18C16.896 15 16 15.896 16 17V20C16 21.104 16.896 22 18 22H20C21.105 22 22 21.104 22 20V12C22 10.7075 21.7536 9.47149 21.3053 8.33658L19.725 9.91686Z" fill="var(--interactive-normal)"></path><path d="M3.20101 23.6243L1.7868 22.2101L21.5858 2.41113L23 3.82535L3.20101 23.6243Z" fill="currentColor"></path></>
++                    }
++                </>
++            )}
++        </svg>
++    );
++};
++
+ export const ScreenshareSettingsIcon =
+     (props: React.ComponentProps<"svg">) =>
+         <svg
+diff --git a/src/userplugins/philsPluginLibrary/patches/audio.ts b/src/userplugins/philsPluginLibrary/patches/audio.ts
+index 005a5330..8632221d 100644
+--- a/src/userplugins/philsPluginLibrary/patches/audio.ts
++++ b/src/userplugins/philsPluginLibrary/patches/audio.ts
+@@ -21,6 +21,7 @@ import { lodash } from "@webpack/common";
+ 
+ import { MicrophoneProfile, MicrophoneStore } from "../../betterMicrophone.desktop/stores";
+ import { ProfilableStore, replaceObjectValuesIfExist, types } from "../../philsPluginLibrary";
++import { valueDownmix } from "userplugins/downmix";
+ 
+ export function getDefaultAudioTransportationOptions(connection: types.Connection) {
+     return {
+@@ -53,6 +54,7 @@ export function getReplaceableAudioTransportationOptions(connection: types.Conne
+             }
+             : {}
+         ),
++        audioDecoders: [{ ...connection.getCodecOptions("opus").audioDecoders[0], params: { stereo: valueDownmix } }],
+         audioEncoder: {
+             ...connection.getCodecOptions("opus").audioEncoder,
+             ...(rateEnabled && rate ? { rate } : {}),

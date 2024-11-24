@@ -1,0 +1,38 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="venkurt.Forms.RadioInstallButton">
+    <DockPanel>
+        <RadioButton GroupName="GroupPath" Name="Path" IsCheckedChanged="Path_OnIsCheckedChanged"></RadioButton>
+        <Border Background="#5865F2" BorderBrush="White" BorderThickness="0"
+                Name="BuildChannelBorder" CornerRadius="6" Margin="0 6 5 6">
+            <TextBlock Margin="3" Name="BuildChannel">
+                <TextBlock.Effect>
+                    <DropShadowDirectionEffect
+                        ShadowDepth="4"
+                        Direction="180"
+                        Color="Black"
+                        Opacity="1"
+                        BlurRadius="4"/>
+                </TextBlock.Effect>
+                STABLE
+            </TextBlock>
+        </Border>
+        <Border Background="#388E3C" BorderBrush="White" BorderThickness="0" CornerRadius="6"
+                Margin="0 6 0 6" MaxWidth="66" Name="Status" IsVisible="False" HorizontalAlignment="Left">
+            <TextBlock Margin="3" Name="PatchedText">
+                <TextBlock.Effect>
+                    <DropShadowDirectionEffect
+                        ShadowDepth="4"
+                        Direction="180"
+                        Color="Black"
+                        Opacity="1"
+                        BlurRadius="4"/>
+                </TextBlock.Effect>
+                PATCHED
+            </TextBlock>
+        </Border>
+    </DockPanel>
+</UserControl>
