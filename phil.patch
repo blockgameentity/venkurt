@@ -1,0 +1,441 @@
+diff --git a/src/userplugins/betterMicrophone.desktop/constants/constants.ts b/src/userplugins/betterMicrophone.desktop/constants/constants.ts
+index 961c3d20..7271a32e 100644
+--- a/src/userplugins/betterMicrophone.desktop/constants/constants.ts
++++ b/src/userplugins/betterMicrophone.desktop/constants/constants.ts
+@@ -23,9 +23,5 @@ import { types } from "../../philsPluginLibrary";
+ export const PluginInfo = {
+     PLUGIN_NAME: "BetterMicrophone",
+     DESCRIPTION: "This plugin allows you to further customize your microphone.",
+-    AUTHOR: {
+-        ...Devs.philhk,
+-        github: "https://github.com/philhk"
+-    },
+-    CONTRIBUTORS: {}
++    AUTHORS: [Devs.phil]
+ } as const satisfies types.PluginInfo;
+diff --git a/src/userplugins/betterMicrophone.desktop/index.tsx b/src/userplugins/betterMicrophone.desktop/index.tsx
+index 070cdb5b..0e3f1198 100644
+--- a/src/userplugins/betterMicrophone.desktop/index.tsx
++++ b/src/userplugins/betterMicrophone.desktop/index.tsx
+@@ -35,7 +35,7 @@ export default new class Plugin implements PluginDef {
+     constructor() {
+         this.name = PluginInfo.PLUGIN_NAME;
+         this.description = PluginInfo.DESCRIPTION;
+-        this.authors = [PluginInfo.AUTHOR, ...Object.values(PluginInfo.CONTRIBUTORS)] as PluginAuthor[];
++        this.authors = PluginInfo.AUTHORS as PluginAuthor[];
+         this.dependencies = ["PhilsPluginLibrary"];
+     }
+ 
+diff --git a/src/userplugins/betterMicrophone.desktop/modals/index.tsx b/src/userplugins/betterMicrophone.desktop/modals/index.tsx
+index 781f5d3c..0d7bb858 100644
+--- a/src/userplugins/betterMicrophone.desktop/modals/index.tsx
++++ b/src/userplugins/betterMicrophone.desktop/modals/index.tsx
+@@ -19,7 +19,6 @@
+ import { openModalLazy } from "@utils/modal";
+ 
+ import { MicrophoneSettingsModal } from "../components";
+-import { PluginInfo } from "../constants";
+ import Plugin from "../index";
+ import { microphoneStore } from "../stores";
+ 
+@@ -37,7 +36,5 @@ export const openMicrophoneSettingsModal =
+                 onDone={onMicrophoneModalDone}
+                 showInfo
+                 microphoneStore={microphoneStore}
+-                author={PluginInfo.AUTHOR}
+-                contributors={Object.values(PluginInfo.CONTRIBUTORS)}
+                 {...props} />;
+     });
+diff --git a/src/userplugins/betterScreenshare.desktop/components/ScreenshareSettingsModal.tsx b/src/userplugins/betterScreenshare.desktop/components/ScreenshareSettingsModal.tsx
+index ac529445..93e9c001 100644
+--- a/src/userplugins/betterScreenshare.desktop/components/ScreenshareSettingsModal.tsx
++++ b/src/userplugins/betterScreenshare.desktop/components/ScreenshareSettingsModal.tsx
+@@ -348,8 +348,6 @@ export const ScreenshareSettingsModal = (props: ScreenshareSettingsModalProps) =
+                         openModalLazy(async () => {
+                             return props_ =>
+                                 <MicrophoneSettingsModal
+-                                    author={props.author}
+-                                    contributors={props.contributors}
+                                     title="Screenshare Audio Settings"
+                                     onDone={onAudioDone}
+                                     microphoneStore={screenshareAudioStore}
+diff --git a/src/userplugins/betterScreenshare.desktop/constants/constants.ts b/src/userplugins/betterScreenshare.desktop/constants/constants.ts
+index 32d9d44c..3630616e 100644
+--- a/src/userplugins/betterScreenshare.desktop/constants/constants.ts
++++ b/src/userplugins/betterScreenshare.desktop/constants/constants.ts
+@@ -23,16 +23,9 @@ import { types } from "../../philsPluginLibrary";
+ export const PluginInfo = {
+     PLUGIN_NAME: "BetterScreenshare",
+     DESCRIPTION: "This plugin allows you to further customize your screen sharing.",
+-    AUTHOR: {
+-        ...Devs.philhk,
+-        github: "https://github.com/philhk"
+-    },
+-    CONTRIBUTORS: {
+-        walrus: {
+-            github: "https://github.com/philhk",
+-            id: 305317288775778306n,
+-            name: "walrus"
+-        },
+-    },
++    AUTHORS: [
++        Devs.phil,
++        Devs.walrus
++    ],
+     README: "https://github.com/Vendicated/Vencord/tree/main/src/plugins/betterScreenshare"
+ } as const satisfies types.PluginInfo;
+diff --git a/src/userplugins/betterScreenshare.desktop/index.tsx b/src/userplugins/betterScreenshare.desktop/index.tsx
+index c274c512..5c38e9c7 100644
+--- a/src/userplugins/betterScreenshare.desktop/index.tsx
++++ b/src/userplugins/betterScreenshare.desktop/index.tsx
+@@ -41,7 +41,7 @@ export default new class Plugin implements PluginDef {
+     constructor() {
+         this.name = PluginInfo.PLUGIN_NAME;
+         this.description = PluginInfo.DESCRIPTION;
+-        this.authors = [PluginInfo.AUTHOR, ...Object.values(PluginInfo.CONTRIBUTORS)] as PluginAuthor[];
++        this.authors = PluginInfo.AUTHORS as PluginAuthor[];
+         this.patches = [
+             {
+                 find: "Messages.SCREENSHARE_RELAUNCH",
+diff --git a/src/userplugins/betterScreenshare.desktop/modals/index.tsx b/src/userplugins/betterScreenshare.desktop/modals/index.tsx
+index 6650ed11..31129525 100644
+--- a/src/userplugins/betterScreenshare.desktop/modals/index.tsx
++++ b/src/userplugins/betterScreenshare.desktop/modals/index.tsx
+@@ -20,7 +20,6 @@ import { openModalLazy } from "@utils/modal";
+ 
+ import Plugin from "..";
+ import { ScreenshareSettingsModal } from "../components";
+-import { PluginInfo } from "../constants";
+ import { screenshareAudioStore, screenshareStore } from "../stores";
+ 
+ const onScreenshareModalDone = () => {
+@@ -49,7 +48,5 @@ export const openScreenshareModal =
+                 onDone={onScreenshareModalDone}
+                 screenshareStore={screenshareStore}
+                 screenshareAudioStore={screenshareAudioStore}
+-                author={PluginInfo.AUTHOR}
+-                contributors={Object.values(PluginInfo.CONTRIBUTORS)}
+                 {...props} />;
+     });
+diff --git a/src/userplugins/philsPluginLibrary/components/AuthorSummaryItem.tsx b/src/userplugins/philsPluginLibrary/components/AuthorSummaryItem.tsx
+deleted file mode 100644
+index 2f1d83b7..00000000
+--- a/src/userplugins/philsPluginLibrary/components/AuthorSummaryItem.tsx
++++ /dev/null
+@@ -1,57 +0,0 @@
+-/*
+- * Vencord, a modification for Discord's desktop app
+- * Copyright (c) 2023 Vendicated and contributors
+- *
+- * This program is free software: you can redistribute it and/or modify
+- * it under the terms of the GNU General Public License as published by
+- * the Free Software Foundation, either version 3 of the License, or
+- * (at your option) any later version.
+- *
+- * This program is distributed in the hope that it will be useful,
+- * but WITHOUT ANY WARRANTY; without even the implied warranty of
+- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- * GNU General Public License for more details.
+- *
+- * You should have received a copy of the GNU General Public License
+- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-*/
+-
+-import { PluginAuthor } from "@utils/types";
+-import { useEffect, UserUtils, useState } from "@webpack/common";
+-import { User } from "discord-types/general";
+-import React from "react";
+-
+-import { createDummyUser, types, UserSummaryItem } from "../../philsPluginLibrary";
+-
+-export interface AuthorUserSummaryItemProps extends Partial<React.ComponentProps<types.UserSummaryItem>> {
+-    authors: PluginAuthor[];
+-}
+-
+-export const AuthorUserSummaryItem = (props: AuthorUserSummaryItemProps) => {
+-    const [users, setUsers] = useState<Partial<User>[]>([]);
+-
+-    useEffect(() => {
+-        (async () => {
+-            props.authors.forEach(author =>
+-                UserUtils.getUser(`${author.id}`)
+-                    .then(user => setUsers(users => [...users, user]))
+-                    .catch(() => setUsers(users => [...users, createDummyUser({
+-                        username: author.name,
+-                        id: `${author.id}`,
+-                        bot: true,
+-                    })]))
+-            );
+-        })();
+-    }, []);
+-
+-    return (
+-        <UserSummaryItem
+-            users={users as User[]}
+-            guildId={undefined}
+-            renderIcon={false}
+-            showDefaultAvatarsForNullUsers
+-            showUserPopout
+-            {...props}
+-        />
+-    );
+-};
+diff --git a/src/userplugins/philsPluginLibrary/components/ContributorAuthorSummary.tsx b/src/userplugins/philsPluginLibrary/components/ContributorAuthorSummary.tsx
+deleted file mode 100644
+index 56f827b4..00000000
+--- a/src/userplugins/philsPluginLibrary/components/ContributorAuthorSummary.tsx
++++ /dev/null
+@@ -1,53 +0,0 @@
+-/*
+- * Vencord, a modification for Discord's desktop app
+- * Copyright (c) 2023 Vendicated and contributors
+- *
+- * This program is free software: you can redistribute it and/or modify
+- * it under the terms of the GNU General Public License as published by
+- * the Free Software Foundation, either version 3 of the License, or
+- * (at your option) any later version.
+- *
+- * This program is distributed in the hope that it will be useful,
+- * but WITHOUT ANY WARRANTY; without even the implied warranty of
+- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- * GNU General Public License for more details.
+- *
+- * You should have received a copy of the GNU General Public License
+- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+-*/
+-
+-import { Flex } from "@components/Flex";
+-import { Text } from "@webpack/common";
+-import React from "react";
+-
+-import { Author, Contributor } from "../types";
+-import { openURL } from "../utils";
+-import { AuthorUserSummaryItem } from "./AuthorSummaryItem";
+-
+-export interface ContributorAuthorSummaryProps {
+-    author?: Author;
+-    contributors?: Contributor[];
+-}
+-
+-export const ContributorAuthorSummary = ({ author, contributors }: ContributorAuthorSummaryProps) => {
+-    return (
+-        <Flex style={{ gap: "0.7em" }}>
+-            {author &&
+-                <Flex style={{ justifyContent: "center", alignItems: "center", gap: "0.5em" }}>
+-                    <Text variant="text-sm/normal" style={{ color: "var(--text-muted)" }}>
+-                        Author: <a onClick={() => author.github && openURL(author.github)}>{`${author.name}`}</a>
+-                    </Text>
+-                    <AuthorUserSummaryItem authors={[author]} />
+-                </Flex>
+-            }
+-            {(contributors && contributors.length > 0) &&
+-                <Flex style={{ justifyContent: "center", alignItems: "center", gap: "0.5em" }}>
+-                    <Text variant="text-sm/normal" style={{ color: "var(--text-muted)" }}>
+-                        Contributors:
+-                    </Text>
+-                    <AuthorUserSummaryItem authors={contributors} />
+-                </Flex>
+-            }
+-        </Flex>
+-    );
+-};
+diff --git a/src/userplugins/philsPluginLibrary/components/index.tsx b/src/userplugins/philsPluginLibrary/components/index.tsx
+index 614223a6..bd6affd1 100644
+--- a/src/userplugins/philsPluginLibrary/components/index.tsx
++++ b/src/userplugins/philsPluginLibrary/components/index.tsx
+@@ -16,8 +16,6 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+ 
+-export * from "./AuthorSummaryItem";
+ export * from "./buttons";
+-export * from "./ContributorAuthorSummary";
+ export * from "./settingsModal";
+ export * from "./settingsPanel";
+diff --git a/src/userplugins/philsPluginLibrary/components/settingsModal/SettingsModal.tsx b/src/userplugins/philsPluginLibrary/components/settingsModal/SettingsModal.tsx
+index b1de6fd5..f0d4390e 100644
+--- a/src/userplugins/philsPluginLibrary/components/settingsModal/SettingsModal.tsx
++++ b/src/userplugins/philsPluginLibrary/components/settingsModal/SettingsModal.tsx
+@@ -21,18 +21,12 @@ import { ModalCloseButton, ModalContent, ModalFooter, ModalHeader, ModalRoot } f
+ import { Button, Text } from "@webpack/common";
+ import React from "react";
+ 
+-import { Author, Contributor } from "../../types";
+-import { ContributorAuthorSummary } from "../ContributorAuthorSummary";
+-
+-
+ export interface SettingsModalProps extends React.ComponentProps<typeof ModalRoot> {
+     title?: string;
+     onClose: () => void;
+     onDone?: () => void;
+     footerContent?: JSX.Element;
+     closeButtonName?: string;
+-    author?: Author,
+-    contributors?: Contributor[];
+ }
+ 
+ export const SettingsModal = (props: SettingsModalProps) => {
+@@ -59,14 +53,6 @@ export const SettingsModal = (props: SettingsModalProps) => {
+             <ModalFooter>
+                 <Flex style={{ width: "100%" }}>
+                     <div style={{ flex: 1, display: "flex" }}>
+-                        {(props.author || props.contributors && props.contributors.length > 0) &&
+-
+-                            <Flex style={{ justifyContent: "flex-start", alignItems: "center", flex: 1 }}>
+-                                <ContributorAuthorSummary
+-                                    author={props.author}
+-                                    contributors={props.contributors} />
+-                            </Flex>
+-                        }
+                         {props.footerContent}
+                     </div>
+                     <div style={{ marginLeft: "auto" }}>{doneButton}</div>
+diff --git a/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx b/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx
+index 5531d7ea..085f7857 100644
+--- a/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx
++++ b/src/userplugins/philsPluginLibrary/components/settingsPanel/SettingsPanelButton.tsx
+@@ -28,6 +28,13 @@ export interface SettingsPanelButtonProps extends Partial<React.ComponentProps<t
+ }
+ 
+ export const SettingsPanelButton = (props: SettingsPanelButtonProps) => {
++    setTimeout(() => {
++        const firstActionButtonContainer = (document.querySelector("[aria-label=\"User area\"]")as HTMLElement).children[1].children[0];
++        if (firstActionButtonContainer.parentElement?.childElementCount === 2) {
++            const secondActionButtonContainer = (firstActionButtonContainer.parentElement?.children[1]as HTMLElement);
++            firstActionButtonContainer.appendChild(secondActionButtonContainer);
++        }
++    }, 500);
+     return (
+         <Button
+             size={Button.Sizes.SMALL}
+diff --git a/src/userplugins/philsPluginLibrary/constants/constants.ts b/src/userplugins/philsPluginLibrary/constants/constants.ts
+index f92808c1..8173ea79 100644
+--- a/src/userplugins/philsPluginLibrary/constants/constants.ts
++++ b/src/userplugins/philsPluginLibrary/constants/constants.ts
+@@ -23,8 +23,5 @@ import * as types from "../types/constants";
+ export const PluginInfo: types.PluginInfo = {
+     PLUGIN_NAME: "PhilsPluginLibrary",
+     DESCRIPTION: "A library for phil's plugins",
+-    AUTHOR: {
+-        ...Devs.philhk,
+-        github: "https://github.com/philhk"
+-    },
++    AUTHORS: [Devs.phil],
+ } as const;
+diff --git a/src/userplugins/philsPluginLibrary/icons/index.tsx b/src/userplugins/philsPluginLibrary/icons/index.tsx
+index 726a6782..a949b2ee 100644
+--- a/src/userplugins/philsPluginLibrary/icons/index.tsx
++++ b/src/userplugins/philsPluginLibrary/icons/index.tsx
+@@ -16,6 +16,9 @@
+  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+ 
++import { valueDownmix } from "userplugins/downmix";
++import { fakeD } from "userplugins/fake-deafen";
++
+ export const ScreenshareSettingsIcon =
+     (props: React.ComponentProps<"svg">) =>
+         <svg
+@@ -140,3 +143,61 @@ export const MicrophoneSettingsIcon =
+                 vectorEffect="non-scaling-stroke"
+             ></path>
+         </svg>;
++
++export const StereoIcon = (props: React.ComponentProps<"svg">) => {
++    const isDownmix = parseInt(valueDownmix);
++
++    return (
++        <svg
++            aria-hidden="true"
++            role="img"
++            width="24"
++            height="24"
++            viewBox={!isDownmix ? "0 0 24 24" : "0 0 48 48"}
++            xmlns="http://www.w3.org/2000/svg"
++        >
++            {!isDownmix ? (
++                <>
++                    {
++                        <><path d="M10.889 4C10.889 3.44772 11.3367 3 11.889 3H12.1112C12.6635 3 13.1112 3.44772 13.1112 4V20C13.1112 20.5523 12.6635 21 12.1112 21H11.889C11.3367 21 10.889 20.5523 10.889 20V4Z" fill="var(--interactive-normal)"></path><path d="M6.44439 6.25C6.44439 5.69772 6.89211 5.25 7.44439 5.25H7.66661C8.2189 5.25 8.66661 5.69772 8.66661 6.25V17.75C8.66661 18.3023 8.2189 18.75 7.66661 18.75H7.44439C6.89211 18.75 6.44439 18.3023 6.44439 17.75V6.25Z" fill="var(--interactive-normal)"></path><path d="M3.22222 15.375C3.77451 15.375 4.22222 14.9273 4.22222 14.375L4.22222 9.625C4.22222 9.07272 3.77451 8.625 3.22222 8.625H3C2.44772 8.625 2 9.07272 2 9.625V14.375C2 14.9273 2.44772 15.375 3 15.375H3.22222Z" fill="var(--interactive-normal)"></path><path d="M22.0001 13.25C22.0001 13.8023 21.5523 14.25 21.0001 14.25H20.7778C20.2255 14.25 19.7778 13.8023 19.7778 13.25V10.75C19.7778 10.1977 20.2255 9.75 20.7778 9.75H21.0001C21.5523 9.75 22.0001 10.1977 22.0001 10.75V13.25Z" fill="var(--interactive-normal)"></path><path d="M16.3333 7.5C15.781 7.5 15.3333 7.94772 15.3333 8.5V15.5C15.3333 16.0523 15.781 16.5 16.3333 16.5H16.5555C17.1078 16.5 17.5555 16.0523 17.5555 15.5V8.5C17.5555 7.94772 17.1078 7.5 16.5555 7.5H16.3333Z" fill="var(--interactive-normal)"></path></>
++                    }
++                </>
++            ) : (
++                <>
++                    {
++                        <><path d="M30.6666 24.9644L35.1111 20.5199V31C35.1111 32.1046 34.2156 33 33.1111 33H32.6666C31.562 33 30.6666 32.1046 30.6666 31V24.9644Z" fill="var(--interactive-normal)"></path><path d="M26.2224 14.1463V8C26.2224 6.89543 25.327 6 24.2224 6H23.7779C22.6734 6 21.7779 6.89543 21.7779 8V18.5907L26.2224 14.1463Z" fill="var(--interactive-normal)"></path><path d="M21.7779 33.8543L21.9254 33.7056L26.2224 29.4086V40C26.2224 41.1046 25.327 42 24.2224 42H23.7779C22.6734 42 21.7779 41.1046 21.7779 40V33.8543Z" fill="var(--interactive-normal)"></path><path d="M17.3332 23.0354L12.8888 27.4799V12.5C12.8888 11.3954 13.7842 10.5 14.8888 10.5H15.3332C16.4378 10.5 17.3332 11.3954 17.3332 12.5V23.0354Z" fill="var(--interactive-normal)"></path><path d="M8.44445 28.75C8.44445 29.8546 7.54902 30.75 6.44445 30.75H6C4.89543 30.75 4 29.8546 4 28.75V19.25C4 18.1454 4.89543 17.25 6 17.25H6.44445C7.54902 17.25 8.44445 18.1454 8.44445 19.25L8.44445 28.75Z" fill="var(--interactive-normal)"></path><path d="M44.0001 26.5C44.0001 27.6046 43.1047 28.5 42.0001 28.5H41.5557C40.4511 28.5 39.5557 27.6046 39.5557 26.5V21.5C39.5557 20.3954 40.4511 19.5 41.5557 19.5H42.0001C43.1047 19.5 44.0001 20.3954 44.0001 21.5V26.5Z" fill="var(--interactive-normal)"></path><path d="M42 8.54L39.46 6L6 39.46L8.54 42L16.92 33.64L19.38 31.16L22.7 27.84L29.98 20.56L42 8.54Z" fill="currentColor"></path></>
++                    }
++                </>
++            )}
++        </svg>
++    );
++};
++
++export const DeafenIcon = (props: React.ComponentProps<"svg">) => {
++    const isFakeD = fakeD;
++
++    return (
++        <svg
++            aria-hidden="true"
++            role="img"
++            width="20"
++            height="20"
++            viewBox="0 0 24 24"
++            xmlns="http://www.w3.org/2000/svg"
++        >
++            {isFakeD ? (
++                <>
++                    {
++                        <><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.00305C6.486 2.00305 2 6.48805 2 12.0031V20.0031C2 21.1071 2.895 22.0031 4 22.0031H6C7.104 22.0031 8 21.1071 8 20.0031V17.0031C8 15.8991 7.104 15.0031 6 15.0031H4V12.0031C4 7.59105 7.589 4.00305 12 4.00305C16.411 4.00305 20 7.59105 20 12.0031V15.0031H18C16.896 15.0031 16 15.8991 16 17.0031V20.0031C16 21.1071 16.896 22.0031 18 22.0031H20C21.104 22.0031 22 21.1071 22 20.0031V12.0031C22 6.48805 17.514 2.00305 12 2.00305Z" fill="var(--interactive-normal)"></path></svg></>
++                    }
++                </>
++            ) : (
++                <>
++                    {
++                        <><path d="M6.16204 15.0065C6.10859 15.0022 6.05455 15 6 15H4V12C4 7.588 7.589 4 12 4C13.4809 4 14.8691 4.40439 16.0599 5.10859L17.5102 3.65835C15.9292 2.61064 14.0346 2 12 2C6.486 2 2 6.485 2 12V19.1685L6.16204 15.0065Z" fill="var(--interactive-normal)"></path><path d="M19.725 9.91686C19.9043 10.5813 20 11.2796 20 12V15H18C16.896 15 16 15.896 16 17V20C16 21.104 16.896 22 18 22H20C21.105 22 22 21.104 22 20V12C22 10.7075 21.7536 9.47149 21.3053 8.33658L19.725 9.91686Z" fill="var(--interactive-normal)"></path><path d="M3.20101 23.6243L1.7868 22.2101L21.5858 2.41113L23 3.82535L3.20101 23.6243Z" fill="currentColor"></path></>
++                    }
++                </>
++            )}
++        </svg>
++    );
++};
+diff --git a/src/userplugins/philsPluginLibrary/patches/audio.ts b/src/userplugins/philsPluginLibrary/patches/audio.ts
+index 005a5330..773b112a 100644
+--- a/src/userplugins/philsPluginLibrary/patches/audio.ts
++++ b/src/userplugins/philsPluginLibrary/patches/audio.ts
+@@ -18,6 +18,7 @@
+ 
+ import { Logger } from "@utils/Logger";
+ import { lodash } from "@webpack/common";
++import { valueDownmix } from "userplugins/downmix";
+ 
+ import { MicrophoneProfile, MicrophoneStore } from "../../betterMicrophone.desktop/stores";
+ import { ProfilableStore, replaceObjectValuesIfExist, types } from "../../philsPluginLibrary";
+@@ -53,6 +54,7 @@ export function getReplaceableAudioTransportationOptions(connection: types.Conne
+             }
+             : {}
+         ),
++        audioDecoders: [{ ...connection.getCodecOptions("opus").audioDecoders[0], params: { stereo: valueDownmix } }],
+         audioEncoder: {
+             ...connection.getCodecOptions("opus").audioEncoder,
+             ...(rateEnabled && rate ? { rate } : {}),
+diff --git a/src/userplugins/philsPluginLibrary/types/constants/index.ts b/src/userplugins/philsPluginLibrary/types/constants/index.ts
+index df7ec417..98a613f4 100644
+--- a/src/userplugins/philsPluginLibrary/types/constants/index.ts
++++ b/src/userplugins/philsPluginLibrary/types/constants/index.ts
+@@ -18,14 +18,13 @@
+ 
+ import { PluginAuthor } from "@utils/types";
+ 
+-export type Author = PluginAuthor & { github?: string; };
++export type Author = PluginAuthor[];
+ export type Contributor = Author;
+ 
+ export interface PluginInfo {
+     [key: string]: any;
+     PLUGIN_NAME: string,
+     DESCRIPTION: string,
+-    AUTHOR: PluginAuthor & { github?: string; },
+-    CONTRIBUTORS?: Record<string, PluginAuthor & { github?: string; }>,
++    AUTHORS: PluginAuthor[],
+     README?: string;
+ }
