@@ -1,0 +1,160 @@
+diff --git a/src/userplugins/fake-deafen/index.tsx b/src/userplugins/fake-deafen/index.tsx
+new file mode 100644
+index 0000000..163c139
+--- /dev/null
++++ b/src/userplugins/fake-deafen/index.tsx
+@@ -0,0 +1,98 @@
++/*
++ * Vencord, a modification for Discord's desktop app
++ * Copyright (c) 2023 Vendicated and contributors
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++*/
++
++import { disableStyle, enableStyle } from "@api/Styles";
++import ErrorBoundary from "@components/ErrorBoundary";
++import definePlugin from "@utils/types";
++import { findByCodeLazy } from "@webpack";
++
++import style from "./style.css?managed";
++
++let fakeD = false;
++const Button = findByCodeLazy("Button.Sizes.NONE,disabled:");
++
++function makeIcon(showCurrentGame?: boolean) {
++    // todo: get different icon for this
++    return function () {
++        return (
++            <svg
++                width="24"
++                height="24"
++                viewBox="0 96 960 960"
++            >
++                <path fill="currentColor" d="M182 856q-51 0-79-35.5T82 734l42-300q9-60 53.5-99T282 296h396q60 0 104.5 39t53.5 99l42 300q7 51-21 86.5T778 856q-21 0-39-7.5T706 826l-90-90H344l-90 90q-15 15-33 22.5t-39 7.5Zm498-240q17 0 28.5-11.5T720 576q0-17-11.5-28.5T680 536q-17 0-28.5 11.5T640 576q0 17 11.5 28.5T680 616Zm-80-120q17 0 28.5-11.5T640 456q0-17-11.5-28.5T600 416q-17 0-28.5 11.5T560 456q0 17 11.5 28.5T600 496ZM310 616h60v-70h70v-60h-70v-70h-60v70h-70v60h70v70Z" />
++                {!showCurrentGame && <line x1="920" y1="280" x2="40" y2="880" stroke="var(--status-danger)" stroke-width="80" />}
++            </svg>
++        );
++    };
++}
++
++function GameA2ctivityToggleButton() {
++    return (
++        <Button
++            tooltipText={fakeD ? "Disable fake" : "Enable fake"}
++            icon={makeIcon(fakeD)}
++            role="switch"
++            aria-checked={!fakeD}
++            onClick={() => {
++                fakeD = !fakeD;
++            }}
++        />
++    );
++}
++
++export default definePlugin({
++    name: "fake deafen",
++    description: "oh nooo scawy pluginne!!!! gameactivitytoggle is reallll the way this plugin works is by updating voice state and unfortunately vencord can't do this dynamically, therefore you have to update the voice state yourself (e.g. muting) once you've enabled fake deafen.",
++    authors: [
++        {
++            id: 526331463709360141n,
++            name: "desu"
++        }
++    ],
++
++    patches: [
++        {
++            find: ".Messages.ACCOUNT_SPEAKING_WHILE_MUTED",
++            replacement: {
++                match: /this\.renderNameZone\(\).+?children:\[/,
++                replace: "$&$self.GameA2ctivityToggleButton(),"
++            }
++        },
++        {
++            find: "var t=e.guildId,n=void 0===t?null:t,r=e.channelId,i=void 0===r?null:r,o=e.selfMute,a=void 0!==o&&o,s=e.selfDeaf,u=void 0!==s&&s,c=e.selfVideo,l=void 0!==c&&c,d=e.preferredRegion,f=void 0===d?null:d,_=e.videoStreamParameters,p=void 0===_?null:_,h=e.flags,m={guild_id:n,channel_id:i,self_mute:a,self_deaf:u,self_video:l,flags:void 0===h?0:h};",
++            replacement: {
++                match: "self_mute:a,self_deaf:u",
++                replace: "self_mute:$self.neeHer(au),self_deaf:$self.neeHer(au)"
++            }
++        }
++    ],
++
++    GameA2ctivityToggleButton: ErrorBoundary.wrap(GameA2ctivityToggleButton, { noop: true }),
++    neeHer: (au: any) => {
++        if (fakeD === false)
++           return au;
++        else
++           return fakeD;
++    },
++
++    start() {
++        enableStyle(style);
++    },
++
++    stop() {
++        disableStyle(style);
++    }
++});
+diff --git a/src/userplugins/fake-deafen/style.css b/src/userplugins/fake-deafen/style.css
+new file mode 100644
+index 0000000..f7f71ea
+--- /dev/null
++++ b/src/userplugins/fake-deafen/style.css
+@@ -0,0 +1,3 @@
++[class*="withTagAsButton"] {
++    min-width: 88px;
++}
+\ No newline at end of file
+diff --git a/src/userplugins/stereo/index.ts b/src/userplugins/stereo/index.ts
+new file mode 100644
+index 0000000..0d17fac
+--- /dev/null
++++ b/src/userplugins/stereo/index.ts
+@@ -0,0 +1,37 @@
++import definePlugin from "@utils/types";
++
++export default definePlugin({
++    name: "stereo fak",
++    description: "steweo",
++    authors: [
++        {
++            id: 526331463709360141n,
++            name: "desu"
++        }
++    ],
++    patches: [
++        // TODO: use regex and crap like that
++        {
++            find: "r.getCodecOptions=function(e,t){var n,r,i,o,a;return{audioEncoder:{type:null!==(r=null==(n=this.codecs.find((function(t){return t.name===e})))?void 0:n.payloadType)&&void 0!==r?r:0,name:e,freq:48e3,pacsize:960,channels:1,rate:64e3",
++            replacement: {
++                match: "freq:48e3,pacsize:960,channels:1,rate:64e3",
++                replace: "freq:48e3,pacsize:960,channels:2,params:{stereo:\"2\"},rate:64e3"
++            }
++        },
++        {
++            find: "r.getCodecOptions=function(e,t,n){var r,i,o,a={type:null!==(i=null==(r=this.codecs.find((function(t){return t.name===e})))?void 0:r.payloadType)&&void 0!==i?i:0,name:e,freq:48e3,pacsize:960,channels:1,rate:64e3",
++            replacement: {
++                match: "freq:48e3,pacsize:960,channels:1,rate:64e3",
++                replace: "freq:48e3,pacsize:960,channels:2,params:{stereo:\"2\"},rate:64e3"
++            }
++        },
++        {
++            // patch voicebitrate and fec
++            find: "r.getConnectionTransportOptions=function(){var e=le(ce({selfMute:this.selfMute,inputMode:ie[this.inputMode],inputModeOptions:this.createInputModeOptions(),minimumJitterBufferLevel:this.minimumJitterBufferLevel,postponeDecodeLevel:this.postponeDecodeLevel},this.getAttenuationOptions()),{fec:!0,packetLossRate:.3,qos:this.qos,prioritySpeakerDucking:E.jg,encodingVoiceBitRate:this.voiceBitrate,callBitRate:E.$A,callMinBitRate:E.mN,callMaxBitRate:E.mC,encodingVideoDegradationPreference:this.videoDegradationPreference,experimentalEncoders:this.experimentalEncoders,hardwareH264:this.hardwareH264,reconnectInterval:this.reconnectInterval,userChannelIds:this.ids});",
++            replacement: {
++                match: "fec:!0,packetLossRate:.3,qos:this.qos,prioritySpeakerDucking:E.jg,encodingVoiceBitRate:this.voiceBitrate",
++                replace: "fec:false,packetLossRate:.3,qos:this.qos,prioritySpeakerDucking:E.jg,encodingVoiceBitRate:512000"
++            }
++        }
++    ],
++});
